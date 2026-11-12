@@ -1,0 +1,6 @@
+id=moto_freeform_unlock
+name=Moto Freeform Unlock
+version=v1.0
+versionCode=1
+author=trydent
+description=Lets every app open in Freeform from the Moto launcher, including games, landscape-only apps and Moto's built-in blocklist.

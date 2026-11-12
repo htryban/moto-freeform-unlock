@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Moto's freeform blocklists. MotoFreeForm reads the *_string resource and
+  falls back to the string-array when it is empty, so both are replaced with
+  a placeholder package that does not exist instead of being left empty.
+-->
+<resources>
+    <string name="zz_moto_un_support_freeform_apps_list_string" translatable="false">com.trydent.freeformunlock.none</string>
+    <string name="zz_moto_row_ext_un_support_freeform_apps_list_string" translatable="false">com.trydent.freeformunlock.none</string>
+    <string-array name="zz_moto_un_support_freeform_apps_list" translatable="false">
+        <item>com.trydent.freeformunlock.none</item>
+    </string-array>
+    <string-array name="zz_moto_row_ext_un_support_freeform_apps_list" translatable="false">
+        <item>com.trydent.freeformunlock.none</item>
+    </string-array>
+</resources>

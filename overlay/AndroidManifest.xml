@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Static RRO over framework-res. targetSdkVersion stays below 29 so the
+  overlay manager does not enforce <overlayable> policies, which would
+  otherwise reject these Moto-private resources.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.trydent.freeformunlock.overlay">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+    <overlay
+        android:targetPackage="android"
+        android:isStatic="true"
+        android:priority="999" />
+    <application android:hasCode="false" />
+</manifest>
