@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Moto Freeform Pairs</string>
-    <string name="description">Opens app pairs on the folded screen and floats both apps of a split pair as freeform windows. Scope: Moto launcher + System UI.</string>
+    <string name="app_name">Moto Freeform Tweaks</string>
+    <string name="description">Opens app pairs on the folded screen, floats both apps of a split pair into freeform, and opens new freeform windows as mini windows. Also unlocks Freeform for every app. Scope: Moto launcher, System UI, Moto Freeform.</string>
 </resources>

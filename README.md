@@ -4,7 +4,7 @@ A KernelSU / Magisk module that lets every app open in **Freeform** from the
 Motorola launcher's long-press menu, including games, landscape-only apps and
 the apps on Moto's built-in blocklist.
 
-It also bundles an LSPosed module, **Moto Freeform Pairs**, that:
+It also bundles an LSPosed module, **Moto Freeform Tweaks**, that:
 
 - opens app pairs on the folded (cover) screen;
 - floats both apps of a split pair into Freeform at once;
@@ -36,10 +36,11 @@ only reachable from an unexported debug screen.
 - **Turns on `is_support_game_apps`** each boot, once the phone is unlocked,
   if it isn't already on. When it has to change it, it restarts the freeform
   app and the launcher so the list is rebuilt.
-- **Empties the blocklist** with a static resource overlay over
-  `framework-res`. It replaces the list with a placeholder package name
-  instead of an empty value, because Moto falls back to the original list
-  when the value is empty.
+- **Empties the blocklist** (needs LSPosed). Inside Moto's freeform app, the
+  hook app makes both blocklists read as a placeholder package name. It doesn't
+  use an empty value, because Moto falls back to the original list when the
+  value is empty. The hook also makes `is_support_game_apps` read as on for
+  every user, including clone apps.
 - **Action button:** re-applies the setting and restarts the launcher.
 
 Developer options still need *Force activities to be resizable* on for apps
@@ -49,8 +50,8 @@ that declare themselves non-resizable.
 
 The module installs the hook app `com.trydent.freeformunlock.pairs` for user 0
 (at install time and on each boot if it is missing or out of date). Enable
-**Moto Freeform Pairs** in LSPosed, with the Moto launcher and System UI in
-its scope.
+**Moto Freeform Tweaks** in LSPosed, with the Moto launcher, System UI and
+Moto Freeform (`com.motorola.freeform`) in its scope.
 
 - **App pairs on the folded screen.** On the cover screen the launcher greys
   out any pair that contains an app marked non-resizable, and tapping it shows
@@ -81,12 +82,16 @@ its scope.
 ## Install
 
 Flash `moto-freeform-unlock-<version>.zip` from the KernelSU or Magisk manager.
-For the app pair features, enable **Moto Freeform Pairs** in LSPosed (scope:
-Moto launcher and System UI). Then reboot.
+Then enable **Moto Freeform Tweaks** in LSPosed (scope: Moto launcher, System
+UI and Moto Freeform) and reboot.
+
+v1.1 emptied the blocklist with a `framework-res` overlay. Processes started
+without the module's files, such as WebView renderers, crashed because they
+couldn't open it. v1.2 removes the overlay.
 
 ## Uninstall
 
-Removing the module removes the overlay and uninstalls the hook app. The `is_support_game_apps` setting
+Removing the module uninstalls the hook app. The `is_support_game_apps` setting
 stays on until it is turned off again from Moto's debug screen (as root):
 
 ```sh

@@ -1,6 +1,6 @@
 id=moto_freeform_unlock
 name=Moto Freeform Unlock
-version=v1.1
-versionCode=2
+version=v1.2
+versionCode=3
 author=trydent
-description=Lets every app open in Freeform from the Moto launcher, opens app pairs on the folded screen, and floats both apps of a split pair into freeform (LSPosed).
+description=Lets every app open in Freeform from the Moto launcher, opens app pairs on the folded screen, and floats split pairs into freeform as mini windows (needs LSPosed).
