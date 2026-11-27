@@ -4,6 +4,12 @@ A KernelSU / Magisk module that lets every app open in **Freeform** from the
 Motorola launcher's long-press menu, including games, landscape-only apps and
 the apps on Moto's built-in blocklist.
 
+It also bundles an LSPosed module, **Moto Freeform Pairs**, that:
+
+- opens app pairs on the folded (cover) screen;
+- floats both apps of a split pair into Freeform at once;
+- opens new Freeform windows as Moto's mini windows.
+
 ## Why some apps don't get Freeform
 
 The Moto launcher doesn't decide which apps can go into Freeform. It asks
@@ -39,21 +45,48 @@ only reachable from an unexported debug screen.
 Developer options still need *Force activities to be resizable* on for apps
 that declare themselves non-resizable.
 
+## App pairs and split screen (LSPosed)
+
+The module installs the hook app `com.trydent.freeformunlock.pairs` for user 0
+(at install time and on each boot if it is missing or out of date). Enable
+**Moto Freeform Pairs** in LSPosed, with the Moto launcher and System UI in
+its scope.
+
+- **App pairs on the folded screen.** On the cover screen the launcher greys
+  out any pair that contains an app marked non-resizable, and tapping it shows
+  "can't open at this screen size". The module reports both apps as
+  launchable, so the pair opens in split screen.
+- **Float a split pair.** Moto offers no Freeform option for a split pair.
+  The module adds one in two places:
+  - in Overview, in the app menu on a split pair, tap **Freeform**;
+  - swipe up from the home bar and hold, then drop the pair on the Freeform
+    target between the recent apps and the dock.
+
+  Both apps leave split screen and open as two independent Freeform windows,
+  side by side at the top right at the same size.
+- **Freeform opens as a mini window.** Any app that newly enters Freeform
+  opens in Moto's mini size, in the first free mini spot from the top right.
+  That covers single apps too, from any entry point. Windows that are already
+  in Freeform are left alone.
+
 ## Caveats
 
 - Some apps on the blocklist may misbehave in a window, such as Settings or
   the camera.
+- An app opened from inside a Freeform window (for example a link opening the
+  browser) also starts as a mini window.
 - Tested on a Razr Fold 2026 (Android 16). Other Moto devices running the same
   freeform app should behave the same way, but haven't been tested.
 
 ## Install
 
-Flash `moto-freeform-unlock-<version>.zip` from the KernelSU or Magisk manager
-and reboot.
+Flash `moto-freeform-unlock-<version>.zip` from the KernelSU or Magisk manager.
+For the app pair features, enable **Moto Freeform Pairs** in LSPosed (scope:
+Moto launcher and System UI). Then reboot.
 
 ## Uninstall
 
-Removing the module removes the overlay. The `is_support_game_apps` setting
+Removing the module removes the overlay and uninstalls the hook app. The `is_support_game_apps` setting
 stays on until it is turned off again from Moto's debug screen (as root):
 
 ```sh
@@ -64,15 +97,23 @@ Then tap **UNSUPPORT GAME APPS**.
 
 ## Build
 
-Requires the Android SDK (build-tools and a platform `android.jar`):
+No Gradle. You need JDK 17+, `aapt2`, `d8`, `zipalign` and `apksigner`, plus a
+platform `android.jar` (API 34+). The tools are taken from `PATH`, or from the
+Android SDK at `ANDROID_HOME` when they aren't on `PATH`:
 
 ```sh
 ./build.sh
 ```
 
-The overlay is signed with `~/.android/debug.keystore` unless `KEYSTORE` is
-set.
+`ANDROID_JAR`, `AAPT_JAR`, `D8_JAR` and `KEYSTORE` override the defaults (see
+the top of `build.sh`). The APKs are signed with
+`~/.android/freeformunlock.jks`, which is created on the first build. Keep that
+key, because updates to the hook app must be signed with the same key.
+
+The libxposed API sources under `app/libxposed-api` are compile-only. LSPosed
+provides them at runtime.
 
 ## License
 
-MIT
+MIT. `app/libxposed-api` is from [libxposed](https://github.com/libxposed/api)
+(Apache 2.0).
