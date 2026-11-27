@@ -53,6 +53,11 @@ The module installs the hook app `com.trydent.freeformunlock.pairs` for user 0
 **Moto Freeform Tweaks** in LSPosed, with the Moto launcher, System UI and
 Moto Freeform (`com.motorola.freeform`) in its scope.
 
+The module also adds the hook app to every other user that has Moto's freeform
+app, such as the clone-apps user. To unlock Freeform for cloned apps, open
+**Moto Freeform Tweaks** in LSPosed, switch to that user, enable the module and
+tick **Moto Freeform**.
+
 - **App pairs on the folded screen.** On the cover screen the launcher greys
   out any pair that contains an app marked non-resizable, and tapping it shows
   "can't open at this screen size". The module reports both apps as
