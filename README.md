@@ -63,8 +63,11 @@ Moto Freeform (`com.motorola.freeform`) in its scope.
   - swipe up from the home bar and hold, then drop the pair on the Freeform
     target between the recent apps and the dock.
 
-  Both apps leave split screen and open as two independent Freeform windows,
-  side by side at the top right at the same size.
+  Both apps leave split screen and open as two independent Freeform mini
+  windows, side by side at the top right at the same size. When you first
+  expand them, they open side by side at the top right, level and at the same
+  scale. Otherwise each would expand to the app's remembered size at Moto's
+  default spot, overlapping the other.
 - **Freeform opens as a mini window.** Any app that newly enters Freeform
   opens in Moto's mini size, in the first free mini spot from the top right.
   That covers single apps too, from any entry point. Windows that are already

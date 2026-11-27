@@ -53,6 +53,8 @@ final class ShellHooks {
     private final Map<Integer, Pending> pending = new HashMap<>();
     /** Open transitions of a pending task -> where that window goes (bounds, scale). */
     private final Map<Object, Object[]> launchPlacement = new HashMap<>();
+    /** Pair windows launched as minis: {token, bounds, scale} for their first expand, by task id. */
+    private final Map<Integer, Object[]> restoreTargets = new HashMap<>();
 
     private static final class Pending {
         final int first, second;        // first = left/top app of the split
@@ -63,6 +65,9 @@ final class ShellHooks {
         int rightLeft = Integer.MIN_VALUE;  // left edge of the right window once placed
         int top;
         boolean placedFirst, placedSecond;
+        float normalScale = -1;             // shared scale of the normal (expanded) windows
+        int normalRightLeft = Integer.MIN_VALUE;  // left edge of the right window when expanded
+        int normalTop = Integer.MIN_VALUE;        // shared top edge when expanded
 
         Pending(int first, int second, boolean leftRight) {
             this.first = first;
@@ -257,6 +262,11 @@ final class ShellHooks {
      */
     private void hookLaunchPlacement(Class<?> sto) throws Throwable {
         Class<?> transitions = cl.loadClass("com.android.wm.shell.transition.Transitions");
+        try {
+            hookRestoreFromMini(transitions);
+        } catch (Throwable t) {
+            Hook.log("restore hook not installed", t);
+        }
         xp.hook(Refl.methodByArity(transitions, "dispatchRequest", 3))
                 .setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE).intercept(chain -> {
                     if (chain.getArg(2) == null) {
@@ -323,6 +333,7 @@ final class ShellHooks {
             } else {
                 p.placedFirst = true;
             }
+            if (p.first > 0) rememberRestoreTarget(p, info, b, displayWidth, gap);
             b.offsetTo(slot.left, slot.top);
             Hook.log("place mini " + info.taskId + " -> " + b + "x" + miniScale);
             return new Object[] {token(info), b, miniScale};
@@ -330,6 +341,61 @@ final class ShellHooks {
             Hook.log("mini placement", t);
             return null;
         }
+    }
+
+    /**
+     * A window launched straight into mini has no normal size of its own, so Moto would expand it to
+     * the app's remembered size at its default spot, overlapping its partner at a different size.
+     * Expand the pair side by side at the top right instead, both at the same scale.
+     */
+    private void rememberRestoreTarget(Pending p, ActivityManager.RunningTaskInfo info, Rect launch,
+            int displayWidth, int gap) {
+        if (p.normalScale <= 0) p.normalScale = scale(info);
+        float s = p.normalScale;
+        int visualWidth = Math.round(launch.width() * s);
+        int left = info.taskId == p.second || p.normalRightLeft == Integer.MIN_VALUE
+                ? displayWidth - gap - visualWidth
+                : Math.max(gap, p.normalRightLeft - gap - visualWidth);
+        if (info.taskId == p.second) p.normalRightLeft = left;
+        // Moto cascades a launch whose default spot is taken, so align both to the first one's top.
+        if (p.normalTop == Integer.MIN_VALUE) p.normalTop = launch.top;
+        Rect normal = new Rect(launch);
+        normal.offsetTo(left, p.normalTop);
+        restoreTargets.put(info.taskId, new Object[] {token(info), normal, s});
+    }
+
+    /** Moto's restore-from-mini (transition 1202): send a pair window to its side-by-side spot. */
+    private void hookRestoreFromMini(Class<?> transitions) throws Throwable {
+        Method start = Refl.methodByArity(transitions, "startTransition", 3);
+        xp.hook(start).setExceptionMode(XposedInterface.ExceptionMode.PROTECTIVE).intercept(chain -> {
+            if (restoreTargets.isEmpty() || !Integer.valueOf(1202).equals(chain.getArg(0))
+                    || !(chain.getArg(1) instanceof WindowContainerTransaction)) {
+                return chain.proceed();
+            }
+            try {
+                WindowContainerTransaction wct = (WindowContainerTransaction) chain.getArg(1);
+                java.util.List<?> hops = Refl.call(wct, "getHierarchyOps");
+                for (Object hop : hops) {
+                    Object container = Refl.call(hop, "getContainer");
+                    java.util.Iterator<Map.Entry<Integer, Object[]>> it = restoreTargets.entrySet().iterator();
+                    while (it.hasNext()) {
+                        Map.Entry<Integer, Object[]> e = it.next();
+                        WindowContainerToken tok = (WindowContainerToken) e.getValue()[0];
+                        if (Refl.call(tok, "asBinder") != container) continue;
+                        it.remove();
+                        // Changes apply before hierarchy ops, so drop the "restore to the remembered
+                        // size" part (op 16) and keep Moto's animation flags in the upper bits.
+                        int op = Refl.call(hop, "getExtendedTaskOperations");
+                        if ((op & 255) == 16) Refl.set(hop, "mExtendedTaskOperations", op & ~255);
+                        setBoundsAndScale(wct, tok, (Rect) e.getValue()[1], (Float) e.getValue()[2]);
+                        Hook.log("restore " + e.getKey() + " -> " + e.getValue()[1] + "x" + e.getValue()[2]);
+                    }
+                }
+            } catch (Throwable t) {
+                Hook.log("restore placement", t);
+            }
+            return chain.proceed();
+        });
     }
 
     private void markMini(WindowContainerTransaction wct, WindowContainerToken tok) {
