@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.5
+
+### What's new
+- **Update checks.** Your root manager can now tell you when a new version is out, and show its changelog.
+- **Source link.** The bundled hook app names this repository in its module info, so file managers such as Trydent Files can link to it.
+- **License.** Now GPLv3.
+
+No changes to how the module works.
+
+### Upgrading
+Flash `moto-freeform-unlock-v1.5.zip` in KernelSU or Magisk and reboot. The hook app updates automatically and keeps its LSPosed settings.
+
 ## v1.4
 
 ### What's new
