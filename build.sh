@@ -53,7 +53,7 @@ sign "$OUT/app.apk" "$OUT/module/FreeformUnlock.apk"
 sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' app/AndroidManifest.xml > "$OUT/module/app.version"
 
 # 2. module zip
-cp -r module.prop customize.sh service.sh action.sh enforce.sh install_app.sh uninstall.sh META-INF "$OUT/module/"
+cp -r module.prop customize.sh service.sh action.sh enforce.sh install_app.sh uninstall.sh icon.png META-INF "$OUT/module/"
 rm -f "moto-freeform-unlock-$VERSION.zip"
 (cd "$OUT/module" && zip -qr "../../moto-freeform-unlock-$VERSION.zip" .)
 echo "Built moto-freeform-unlock-$VERSION.zip"

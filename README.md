@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="128" alt="Moto Freeform Unlock icon">
+
 # Moto Freeform Unlock
 
 A KernelSU / Magisk module that lets every app open in **Freeform** from the
@@ -138,8 +140,8 @@ of it must share its full source under the same license. Versions before this li
 `app/libxposed-api` is from [libxposed](https://github.com/libxposed/api), under the Apache
 License 2.0. It keeps its own license file.
 
-### Name
+### Name and icon
 
-The license covers the code, not the Moto Freeform Unlock name or its module ID. Use them only to
-refer to this module or in unmodified builds of it. If you publish a modified version, give it a
-different name and module ID so it isn't mistaken for this one.
+The license covers the code, not the Moto Freeform Unlock name, its icon or its module ID. Use them
+only to refer to this module or in unmodified builds of it. If you publish a modified version, give
+it a different name, icon and module ID so it isn't mistaken for this one.

@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6
+
+### What's new
+- **New icon.** The module and its hook app have their own icon.
+
+No changes to how the module works.
+
+### Upgrading
+Flash `moto-freeform-unlock-v1.6.zip` in KernelSU or Magisk and reboot. The hook app updates automatically and keeps its LSPosed settings.
+
 ## v1.5
 
 ### What's new
