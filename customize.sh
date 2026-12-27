@@ -3,6 +3,7 @@ set_perm "$MODPATH/service.sh" 0 0 0755
 set_perm "$MODPATH/action.sh" 0 0 0755
 set_perm "$MODPATH/enforce.sh" 0 0 0755
 set_perm "$MODPATH/install_app.sh" 0 0 0755
+set_perm "$MODPATH/fullscreen_apps.sh" 0 0 0755
 set_perm "$MODPATH/uninstall.sh" 0 0 0755
 set_perm "$MODPATH/FreeformUnlock.apk" 0 0 0644
 if [ "$(getprop sys.boot_completed)" = 1 ]; then

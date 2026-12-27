@@ -48,6 +48,24 @@ only reachable from an unexported debug screen.
 Developer options still need *Force activities to be resizable* on for apps
 that declare themselves non-resizable.
 
+## Brave on the unfolded screen
+
+Motorola ships a compatibility list
+(`moto_config_third_party_compatible.xml`) that locks some apps to the cover
+screen's shape on the unfolded screen and marks them non-resizable. Brave is on
+it, although it resizes fine, so it opened as a tall strip until you tapped the
+restart button.
+
+Motorola can re-apply the list at boot, so on each boot the module:
+
+- sets Brave's aspect ratio to **Full screen**, the same option as in Android's
+  Settings, unless you have picked an aspect ratio yourself;
+- removes the non-resizable override.
+
+It closes Brave when it has to change either one, because an open window keeps
+the old values. This covers user 0 only and doesn't need LSPosed enabled. To
+add other apps, edit `APPS` in `fullscreen_apps.sh`.
+
 ## App pairs and split screen (LSPosed)
 
 The module installs the hook app `com.trydent.freeformunlock.pairs` for user 0
@@ -109,6 +127,9 @@ su -c "am start -n com.motorola.freeform/.activity.FloatingViewActivity_UseToDeb
 ```
 
 Then tap **UNSUPPORT GAME APPS**.
+
+Brave also stays set to Full screen. To undo that, set its aspect ratio back to
+the default in Android's Settings.
 
 ## Build
 

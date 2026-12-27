@@ -17,3 +17,9 @@ done
 sleep 5
 
 sh "$MODDIR/enforce.sh" >> "$LOG" 2>&1
+
+# Motorola applies its compatibility list in the background after boot, so
+# check once now and once more after it has had time to finish.
+sh "$MODDIR/fullscreen_apps.sh" >> "$LOG" 2>&1
+sleep 60
+sh "$MODDIR/fullscreen_apps.sh" >> "$LOG" 2>&1

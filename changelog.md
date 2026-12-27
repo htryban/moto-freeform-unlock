@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.7
+
+### What's new
+- **Brave fills the unfolded screen.** Motorola's built-in compatibility list locks Brave to the cover screen's shape and marks it non-resizable, so it needed a restart button after unfolding. The module now sets Brave's aspect ratio to Full screen and removes the override, and checks again at each boot. An aspect ratio you pick yourself in Settings is kept.
+
+### Upgrading
+Flash `moto-freeform-unlock-v1.7.zip` in KernelSU or Magisk and reboot.
+
 ## v1.6
 
 ### What's new
