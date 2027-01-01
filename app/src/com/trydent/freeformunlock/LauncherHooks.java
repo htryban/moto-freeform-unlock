@@ -65,6 +65,9 @@ final class LauncherHooks {
      * In Overview a split pair is a GroupedTaskView, and Moto's Freeform menu entry is not offered
      * for grouped tasks. Add it to each app's menu of a two-app pair, and when tapped float both
      * apps instead of one.
+     *
+     * In the unfolded one-row layout Moto leaves it out of every menu, because single apps have it
+     * as a button above the card. Pairs have no such button, so they get the entry there too.
      */
     private void hookOverviewFreeform() throws Throwable {
         groupedTaskView = cl.loadClass("com.android.quickstep.views.GroupedTaskView");
@@ -85,12 +88,6 @@ final class LauncherHooks {
                         boolean scrolling = (Boolean) chain.getArg(2);
                         if (scrolling || !groupedTaskView.isInstance(taskView)) return result;
                         if ((Boolean) Refl.call(taskView, "isThreeAppSplitGtv")) return result;
-                        if ((Boolean) Refl.call(taskView, "isGridTask")) {
-                            Object rv = Refl.call(taskView, "getRecentsView");
-                            if (rv != null && !(Boolean) Refl.call(rv, "isOverviewGridSelected")) {
-                                return result;
-                            }
-                        }
                         @SuppressWarnings("unchecked")
                         List<Object> list = (List<Object>) result;
                         for (Object s : list) {

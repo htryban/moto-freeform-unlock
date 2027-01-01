@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.8
+
+### What's new
+- **Freeform for app pairs in the one-row Overview.** On the unfolded screen, a pair's app menu only had **Freeform** in the grid layout. It is there in the one-row layout now too.
+
+### Upgrading
+Flash `moto-freeform-unlock-v1.8.zip` in KernelSU or Magisk and reboot.
+
 ## v1.7
 
 ### What's new
